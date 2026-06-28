@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KOZO Atelier — Premium clothing brand featuring structured minimal garments, Supima cotton basics, Belgian linen trousers, and organic knit layers. Crafted for modern lifestyle versatility.">
+  <meta name="keywords" content="minimal clothing, premium fashion, organic cotton, linen clothing, unstructured blazer, sustainable essentials">
+  <meta name="author" content="KOZO Atelier">
+  <meta property="og:title" content="KOZO Atelier | Structured Minimal Garments">
+  <meta property="og:description" content="Explore simple silhouettes, honest materials, and precise tailoring. Built for everyday luxury.">
+  <meta property="og:type" content="website">
+  
+  <title>KOZO Atelier | Structured Minimal Garments</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Header Section -->
+  <header id="header-wrapper" class="header-wrapper">
+    <div class="container header-container">
+      
+      <!-- Logo -->
+      <a href="#/" class="brand-logo" id="main-logo">
+        KOZO<span>.</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <div class="nav-item-dropdown">
+          <a href="#/shop" class="nav-item">Shop</a>
+          <!-- Mega Menu Panel -->
+          <div class="mega-menu" aria-hidden="true">
+            <div class="container mega-menu-grid">
+              <div class="mega-col">
+                <h4>Collections</h4>
+                <ul>
+                  <li><a href="#/shop">New Arrivals</a></li>
+                  <li><a href="#/shop">Best Sellers</a></li>
+                  <li><a href="#/shop">Essentials Collection</a></li>
+                  <li><a href="#/shop">Summer Linen</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h4>Women</h4>
+                <ul>
+                  <li><a href="#/shop" onclick="setCategoryFilter('women')">Trench Coats</a></li>
+                  <li><a href="#/shop" onclick="setCategoryFilter('women')">Midi Dresses</a></li>
+                  <li><a href="#/shop" onclick="setCategoryFilter('women')">Ribbed Knits</a></li>
+                  <li><a href="#/shop" onclick="setCategoryFilter('women')">View All Women</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h4>Men</h4>
+                <ul>
+                  <li><a href="#/shop" onclick="setCategoryFilter('men')">Unstructured Blazers</a></li>
+                  <li><a href="#/shop" onclick="setCategoryFilter('men')">Linen Trousers</a></li>
+                  <li><a href="#/shop" onclick="setCategoryFilter('men')">Cotton Basics</a></li>
+                  <li><a href="#/shop" onclick="setCategoryFilter('men')">View All Men</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h4>About KOZO</h4>
+                <ul>
+                  <li><a href="#/about">Our Story</a></li>
+                  <li><a href="#/about">Sustainability</a></li>
+                  <li><a href="#/contact">Atelier Locations</a></li>
+                </ul>
+              </div>
+              <div class="mega-promo-card">
+                <img src="images/hero_lifestyle.jpg" class="mega-promo-img" alt="Spring collection banner">
+                <div class="mega-promo-content">
+                  <h5>Spring 2026 Lookbook</h5>
+                  <p style="font-size:0.75rem; color:#e9ecef; margin-top:2px;">Discover structural knit silhouettes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="#/shop" class="nav-item">Collections</a>
+        <a href="#/about" class="nav-item">Atelier Story</a>
+        <a href="#/contact" class="nav-item">Contact</a>
+      </nav>
+
+      <!-- Right Header Actions (Search, Wishlist, Cart, Mobile Burger) -->
+      <div class="header-actions">
+        <!-- Search bar -->
+        <form class="search-wrapper" onsubmit="handleHeaderSearch(event)" role="search">
+          <input type="text" id="header-search-input" class="search-input" placeholder="Search garments..." aria-label="Search garments">
+          <button type="submit" style="color:var(--color-primary); display:flex; align-items:center;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Wishlist Link Button -->
+        <a href="#/wishlist" class="header-action-btn" id="wishlist-btn" aria-label="View Wishlist">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+          </svg>
+          <span class="badge" style="display:none;">0</span>
+        </a>
+
+        <!-- Sliding Cart Drawer Button -->
+        <button class="header-action-btn" id="cart-btn" onclick="toggleCartDrawer()" aria-label="View Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+          <span class="badge" style="display:none;">0</span>
+        </button>
+
+        <!-- Mobile Navigation Hamburger Menu -->
+        <button class="hamburger" onclick="toggleMobileNav()" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu Overlay -->
+  <aside id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile Navigation">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 30px;">
+      <span class="brand-logo">KOZO<span>.</span></span>
+      <button onclick="toggleMobileNav()" style="font-size:2rem; line-height:1; color:var(--color-primary);">&times;</button>
+    </div>
+    <a href="#/shop" class="mobile-nav-item">Shop Women</a>
+    <a href="#/shop" class="mobile-nav-item">Shop Men</a>
+    <a href="#/shop" class="mobile-nav-item">Collections</a>
+    <a href="#/about" class="mobile-nav-item">Our Philosophy</a>
+    <a href="#/contact" class="mobile-nav-item">Contact Atelier</a>
+    <a href="#/track-order" class="mobile-nav-item">Track Order</a>
+  </aside>
+
+  <!-- Sliding Shopping Cart Drawer Overlay -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeCartDrawer()"></div>
+  <div id="cart-drawer" class="drawer" aria-modal="true" role="dialog" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Shopping Bag</h3>
+      <button class="close-drawer" onclick="closeCartDrawer()" aria-label="Close cart drawer">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-items-list">
+      <!-- App.js renders cart items dynamically -->
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-summary-row">
+        <span>Bag Subtotal</span>
+        <span id="drawer-subtotal-lbl">$0.00</span>
+      </div>
+      <p style="font-size:0.75rem; color:var(--color-text-muted); margin-bottom:15px; text-align:center;">Shipping & discounts calculated during check out.</p>
+      <a href="#/cart" class="btn btn-outline btn-block" style="margin-bottom:10px; text-align:center;">View Cart Page</a>
+      <a href="#/checkout" class="btn btn-primary btn-block" style="text-align:center;">Checkout Order</a>
+    </div>
+  </div>
+
+  <!-- Quick View Modal Container -->
+  <div id="quickview-modal" class="modal-backdrop" onclick="closeQuickViewModal()">
+    <div class="modal-container" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Garment Quick View">
+      <button class="close-modal" onclick="closeQuickViewModal()" aria-label="Close modal">&times;</button>
+      <div class="modal-body" id="quickview-modal-body">
+        <!-- Loaded dynamically from app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Content Viewport -->
+  <main id="main-content" class="main-content">
+    <!-- Initial Loading Skeleton -->
+    <div class="container section-padding">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top:20px;">
+        <div class="skeleton skeleton-image" style="height: 450px;"></div>
+        <div>
+          <div class="skeleton skeleton-text title" style="width: 80%; height: 32px; margin-bottom: 20px;"></div>
+          <div class="skeleton skeleton-text" style="width: 50%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="skeleton skeleton-text" style="width: 90%; height: 14px; margin-bottom: 12px;"></div>
+          <div class="skeleton skeleton-text" style="width: 90%; height: 14px; margin-bottom: 12px;"></div>
+          <div class="skeleton skeleton-text" style="width: 30%; height: 24px; margin-top: 30px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand intro -->
+        <div class="footer-brand">
+          <h4>KOZO<span>.</span></h4>
+          <p>Uncompromising minimalism, structured geometries, and organic material crafts.</p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" target="_blank" class="footer-social-link" aria-label="Instagram">Instagram</a>
+            <a href="https://pinterest.com" target="_blank" class="footer-social-link" aria-label="Pinterest">Pinterest</a>
+            <a href="https://facebook.com" target="_blank" class="footer-social-link" aria-label="Facebook">Facebook</a>
+          </div>
+        </div>
+
+        <!-- Col 1: Shop -->
+        <div class="footer-col">
+          <h5>Collections</h5>
+          <ul>
+            <li><a href="#/shop">New Arrivals</a></li>
+            <li><a href="#/shop">Best Sellers</a></li>
+            <li><a href="#/shop">Essentials</a></li>
+            <li><a href="#/shop">All Garments</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Support -->
+        <div class="footer-col">
+          <h5>Client Support</h5>
+          <ul>
+            <li><a href="#/faq">FAQs</a></li>
+            <li><a href="#/track-order">Track Delivery</a></li>
+            <li><a href="#/contact">Send Inquiry</a></li>
+            <li><a href="#/contact">Atelier Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Company -->
+        <div class="footer-col">
+          <h5>Atelier Story</h5>
+          <ul>
+            <li><a href="#/about">About KOZO</a></li>
+            <li><a href="#/about">Sourcing & Craft</a></li>
+            <li><a href="#/about">Sustainability</a></li>
+            <li><a href="#/about">Journal</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Policies -->
+        <div class="footer-col">
+          <h5>Legal Policies</h5>
+          <ul>
+            <li><a href="#/privacy-policy">Privacy Guidelines</a></li>
+            <li><a href="#/return-policy">Returns & Exchanges</a></li>
+            <li><a href="#/shipping-policy">Shipping Guidelines</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          &copy; 2026 KOZO Inc. Designed and engineered under structural guidelines. All Rights Reserved.
+        </div>
+        <div class="footer-payments" aria-label="Accepted payment methods">
+          <!-- Text representations of premium clean visual payments -->
+          <span style="font-size:0.75rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;">Visa &bull; Mastercard &bull; Amex &bull; Apple Pay &bull; Klarna</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript Router & Application Logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
